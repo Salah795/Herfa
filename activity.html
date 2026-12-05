@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5e9">
+  <meta name="description" content="تفاصيل نشاطات وورشات حِرفة.">
+  <title>النشاط | حِرفة</title>
+  <link rel="icon" type="image/png" href="assets/herfa-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="activity.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="حِرفة - الصفحة الرئيسية">
+      <img src="assets/herfa-logo.png" alt="">
+      <span class="brand-copy"><b>حِرفة</b><small data-ar="بيت الحرف والفخاريات" data-en="House of crafts & pottery">بيت الحرف والفخاريات</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="gallery-back" href="index.html#activities" data-ar="العودة إلى نشاطاتنا" data-en="Back to activities">العودة إلى نشاطاتنا</a>
+      <button id="activityLanguageToggle" class="language-button" type="button" aria-label="Switch to English">EN <span>↗</span></button>
+    </div>
+  </header>
+  <main class="activity-detail-page page-width">
+    <div class="activity-detail-heading">
+      <div class="section-kicker"><span>04</span><span data-ar="نشاطاتنا" data-en="Our activities">نشاطاتنا</span></div>
+      <h1 data-ar="تفاصيل النشاط" data-en="Activity details">تفاصيل النشاط</h1>
+    </div>
+    <article class="activity-detail-card">
+      <img class="activity-detail-cover" id="activityCover" src="" alt="">
+      <div class="activity-detail-gallery" id="activityGallery" aria-label="صور إضافية من النشاط"></div>
+      <div class="activity-detail-info">
+        <h2 id="activityTitle"></h2>
+        <p id="activityDescription"></p>
+        <div class="activity-detail-facts">
+          <div class="activity-detail-age">
+            <span class="detail-fact-icon" aria-hidden="true">✿</span>
+            <span data-ar="الأعمار" data-en="Ages">الأعمار</span>
+            <strong id="ageMin"></strong><span data-ar="إلى" data-en="to">إلى</span><strong id="ageMax"></strong>
+            <span data-ar="سنة" data-en="years">سنة</span>
+          </div>
+          <div class="activity-detail-location">
+            <span class="detail-fact-icon" aria-hidden="true">⌖</span>
+            <span data-ar="أم الفحم" data-en="Umm al-Fahm">أم الفحم</span>
+          </div>
+        </div>
+        <a class="button button-primary activity-detail-book" href="index.html#booking"><span data-ar="احجزوا هذا النشاط" data-en="Book this activity">احجزوا هذا النشاط</span><span aria-hidden="true">↙</span></a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-message" data-ar="صُنع على مهل، وبكل حب. ✳" data-en="Made slowly, with love. ✳">صُنع على مهل، وبكل حب. ✳</span>
+    <a class="footer-instagram" href="https://www.instagram.com/herfa.ceramics/?hl=en" target="_blank" rel="noreferrer"><span data-ar="إنستغرام حِرفة" data-en="Herfa on Instagram">إنستغرام حِرفة</span></a>
+    <span class="footer-credit"><b>Axion</b> Crafted with care by <span>✳</span></span>
+  </footer>
+</body>
+</html>
