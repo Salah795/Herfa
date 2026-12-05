@@ -148,6 +148,7 @@ button, input, select, textarea {
   background: var(--teal-dark);
   color: white;
   padding: 12px 18px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -232,6 +233,7 @@ h1, h2, h3, p {
   justify-content: center;
   gap: 24px;
   border: 0;
+  border-radius: 12px;
   padding: 14px 21px;
   font-weight: 600;
   font-size: 13px;
