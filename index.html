@@ -289,8 +289,12 @@
             </div>
             <label for="guestName" data-ar="الاسم" data-en="Your name"> الاسم </label>
             <input id="guestName" name="name" required autocomplete="name" placeholder="مثال: ليان" data-placeholder-ar="مثال: ليان" data-placeholder-en="e.g. Lina">
-            <label for="guestPhone" data-ar="رقم الهاتف" data-en="Phone number"> رقم الهاتف </label>
-            <input id="guestPhone" name="phone" type="tel" required autocomplete="tel" placeholder="05X XXX XXXX" inputmode="tel">
+            <label for="activityType" data-ar="نوع النشاط" data-en="Activity">نوع النشاط</label>
+            <select id="activityType" name="activity" required>
+              <option value="" data-ar="اختاروا النشاط" data-en="Choose an activity">اختاروا النشاط</option>
+              <option value="birthday" data-ar="أعياد ميلاد" data-en="Birthday celebrations">أعياد ميلاد</option>
+              <option value="schools" data-ar="ورشات فنية في المدارس" data-en="Art workshops in schools">ورشات فنية في المدارس</option>
+            </select>
             <div class="form-row">
               <div>
                 <label for="bookingDate" data-ar="اليوم" data-en="Day"> اليوم </label>

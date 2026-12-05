@@ -12,9 +12,15 @@ const managerAvailability = {
 const whatsappNumber = '972536226725';
 const dateSelect = document.querySelector('#bookingDate');
 const timeSelect = document.querySelector('#bookingTime');
+const activitySelect = document.querySelector('#activityType');
 const languageButton = document.querySelector('#languageToggle');
 const bookingForm = document.querySelector('#bookingForm');
 const feedback = document.querySelector('#formFeedback');
+const requestedActivity = new URLSearchParams(window.location.search).get('activity');
+
+if (['birthday', 'schools'].includes(requestedActivity)) {
+  activitySelect.value = requestedActivity;
+}
 
 function localIsoDate(date) {
   const year = date.getFullYear();
@@ -105,7 +111,7 @@ function setLanguage(lang) {
   languageButton.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التغيير إلى العربية');
   populateDates();
   if (feedback.textContent) {
-    feedback.textContent = lang === 'ar' ? 'أُرسل طلبكم إلى واتساب. نتطلع لاستقبالكم!' : 'Your request is ready in WhatsApp. We look forward to welcoming you!';
+    feedback.textContent = lang === 'ar' ? 'رسالة الحجز جاهزة في واتساب. أرسلوها لتأكيد طلبكم.' : 'Your booking message is ready in WhatsApp. Send it there to confirm your request.';
   }
 }
 
@@ -124,14 +130,15 @@ bookingForm.addEventListener('submit', (event) => {
   const formData = new FormData(bookingForm);
   const date = new Date(`${formData.get('date')}T12:00:00`);
   const lang = currentLanguage();
+  const activityLabel = activitySelect.selectedOptions[0].textContent.trim();
   const dateLabel = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en', { dateStyle: 'full' }).format(date);
   const timeLabel = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en', { hour: 'numeric', minute: '2-digit' }).format(new Date(2020, 0, 1, ...formData.get('time').split(':').map(Number)));
   const message = lang === 'ar'
-    ? `مرحباً حِرفة! أودّ طلب حجز ورشة.\nالاسم: ${formData.get('name')}\nالهاتف: ${formData.get('phone')}\nالموعد: ${dateLabel} — ${timeLabel}${formData.get('note') ? `\nملاحظة: ${formData.get('note')}` : ''}`
-    : `Hello Herfa! I'd like to request a workshop booking.\nName: ${formData.get('name')}\nPhone: ${formData.get('phone')}\nTime: ${dateLabel} — ${timeLabel}${formData.get('note') ? `\nNote: ${formData.get('note')}` : ''}`;
+    ? `مرحباً حِرفة! أودّ طلب حجز نشاط.\nالاسم: ${formData.get('name')}\nالنشاط: ${activityLabel}\nالموعد: ${dateLabel} — ${timeLabel}${formData.get('note') ? `\nملاحظة: ${formData.get('note')}` : ''}`
+    : `Hello Herfa! I'd like to request an activity booking.\nName: ${formData.get('name')}\nActivity: ${activityLabel}\nTime: ${dateLabel} — ${timeLabel}${formData.get('note') ? `\nNote: ${formData.get('note')}` : ''}`;
 
   feedback.classList.remove('error');
-  feedback.textContent = lang === 'ar' ? 'أُرسل طلبكم إلى واتساب. نتطلع لاستقبالكم!' : 'Your request is ready in WhatsApp. We look forward to welcoming you!';
+  feedback.textContent = lang === 'ar' ? 'رسالة الحجز جاهزة في واتساب. أرسلوها لتأكيد طلبكم.' : 'Your booking message is ready in WhatsApp. Send it there to confirm your request.';
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 

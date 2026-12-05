@@ -54,9 +54,12 @@ const activities = {
 };
 
 const requestedType = new URLSearchParams(window.location.search).get('type');
-const activity = activities[requestedType] ?? activities.birthday;
+const activityType = ['birthday', 'schools'].includes(requestedType) ? requestedType : 'birthday';
+const activity = activities[activityType];
 const languageToggle = document.querySelector('#activityLanguageToggle');
 const gallery = document.querySelector('#activityGallery');
+const bookingLink = document.querySelector('#activityBookingLink');
+bookingLink.href = `index.html?activity=${activityType}#booking`;
 
 function renderActivity(language) {
   document.documentElement.lang = language;
